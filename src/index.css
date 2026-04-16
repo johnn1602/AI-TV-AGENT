@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg: #0f0f10;
+  --card-bg: #1a1a1c;
+  --accent: #d4a373;
+  --text-main: #e4e4e7;
+  --text-dim: #a1a1aa;
+  --border: #27272a;
+  --bubble-ai: #242427;
+}
+
+body {
+  @apply bg-[#0f0f10] text-[#e4e4e7] font-sans antialiased;
+}
+
+.chat-area {
+  @apply flex-1 flex flex-col bg-[#0f0f10];
+}
+
+.messages-container {
+  @apply flex-1 p-6 flex flex-col gap-5 overflow-y-auto;
+}
+
+.message {
+  @apply max-w-[80%] p-4 rounded-xl text-sm leading-relaxed;
+}
+
+.ai-message {
+  @apply bg-[#242427] border-l-2 border-[#d4a373] self-start;
+}
+
+.user-message {
+  @apply bg-[#27272a] self-end text-right border-r-2 border-[#d4a373]/30;
+}
+
+.message-meta {
+  @apply font-mono text-[10px] mb-3 pb-2 border-b border-white/5 text-[#a1a1aa];
+}
+
+.meta-tag span {
+  @apply text-[#d4a373];
+}
+
+.sidebar {
+  @apply w-[280px] border-r border-[#27272a] bg-[#1a1a1c] p-5 flex flex-col gap-4 overflow-y-auto hidden lg:flex;
+}
+
+.sidebar-title {
+  @apply text-[11px] uppercase tracking-widest text-[#a1a1aa] font-semibold mb-2;
+}
+
+.profile-item {
+  @apply flex flex-col gap-1;
+}
+
+.profile-label {
+  @apply text-xs text-[#a1a1aa];
+}
+
+.profile-value {
+  @apply text-sm font-mono text-[#d4a373];
+}
+
+.input-wrapper {
+  @apply p-6 border-t border-[#27272a] bg-[#1a1a1c] flex flex-col gap-3;
+}
+
+.btn {
+  @apply h-11 px-5 rounded-lg font-semibold cursor-pointer flex items-center justify-center text-sm transition-opacity border-none disabled:opacity-50;
+}
+
+.btn-primary {
+  @apply bg-[#d4a373] text-[#1a1a1c];
+}
+
+.btn-secondary {
+  @apply bg-transparent border border-[#27272a] text-[#e4e4e7];
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-[#27272a] rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-[#d4a373]/50;
+}
+
